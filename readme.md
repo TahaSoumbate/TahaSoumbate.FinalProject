@@ -105,7 +105,6 @@ The site also includes **multilingual support (English, French, Arabic)** and is
 | **Tooling** | Tailwind CLI | Compiled production CSS (`output.css`) |
 | **Assets** | WebP | Performance-optimized visual imagery |
 
-
 ## Project Structure
 ```text
 /

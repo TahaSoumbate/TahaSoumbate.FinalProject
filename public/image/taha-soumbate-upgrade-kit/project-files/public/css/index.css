@@ -1,0 +1,82 @@
+/* =========================================================================
+   16 Days of Activism 2026 — design system (Tailwind CSS v4, no JavaScript)
+   Style: warm peach gradients, rounded cards, orange pill buttons, dark footer
+   Build:  npx @tailwindcss/cli -i ./public/css/index.css -o ./public/css/output.css --watch
+   ========================================================================= */
+@import "tailwindcss";
+
+/* ---- 1. Design tokens → Tailwind classes (bg-brand-500, text-ink-900, font-display…) */
+@theme {
+  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-arabic: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  --color-brand-50: #fff7f0;   /* page tint                                   */
+  --color-brand-100: #ffebdc;  /* peach — hero gradients, soft cards          */
+  --color-brand-200: #fdd9bf;  /* peach border                                */
+  --color-brand-500: #f26b1d;  /* campaign orange — icons, big headings, dark bg text */
+  --color-brand-600: #d14310;  /* buttons & small orange text (white text 4.6:1 AA) */
+  --color-brand-700: #a8350c;  /* hover                                       */
+  --color-danger: #c81e1e;     /* emergency tiles only                        */
+  --color-ink-500: #6b635d;    /* captions                                    */
+  --color-ink-700: #3f3a36;    /* body text                                   */
+  --color-ink-800: #2a2725;    /* footer                                      */
+  --color-ink-900: #1c1b1a;    /* headings, dark banners                      */
+}
+
+/* ---- 2. Base */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink-700 antialiased; }
+  h1, h2, h3 { @apply font-display text-ink-900 text-balance; }
+  [lang="ar"] body { font-family: var(--font-arabic); }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+  summary { @apply cursor-pointer list-none; }
+  summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+/* ---- 3. Components (use these class names in your HTML) */
+@layer components {
+  /* Layout */
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 md:px-6; }
+  .section        { @apply py-12 md:py-16; }
+  .hero           { @apply relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-100 via-brand-50 to-white; }
+  .hero-img       { @apply h-64 w-full object-cover sm:h-80 md:h-full md:min-h-[440px] [mask-image:linear-gradient(to_bottom,transparent,black_25%)] md:[mask-image:linear-gradient(to_right,transparent,black_30%)]; }
+
+  /* Text */
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.14em] text-brand-600; }
+  .h1      { @apply font-display text-4xl leading-[1.08] font-bold tracking-tight md:text-5xl lg:text-6xl; }
+  .h2      { @apply font-display text-2xl leading-tight font-bold md:text-4xl; }
+  .lead    { @apply text-lg leading-relaxed text-ink-700; }
+  .source  { @apply text-xs text-ink-500; }
+  .accent  { @apply relative inline-block text-brand-500 italic; } /* + brush SVG inside, see index.html */
+
+  /* Buttons — white on brand-600 = 4.6:1 (WCAG AA) */
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-700; }
+  .btn-help    { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-2.5 text-xs font-bold whitespace-nowrap uppercase sm:px-5 sm:text-sm text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-700; }
+  .btn-small   { @apply inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700; }
+  .btn-ghost   { @apply inline-flex items-center gap-3 font-semibold text-ink-900 hover:text-brand-600; }
+  .play        { @apply grid size-11 place-items-center rounded-full bg-white text-xl text-ink-900 shadow-lg; }
+
+  /* Cards */
+  .card  { @apply rounded-2xl bg-white p-6 shadow-[0_10px_30px_-15px_rgba(242,107,29,0.45)] ring-1 ring-brand-100; }
+  .tile  { @apply flex flex-col items-center gap-2 rounded-2xl bg-gradient-to-b from-white to-brand-50 p-5 text-center shadow-[0_10px_30px_-15px_rgba(242,107,29,0.45)] ring-1 ring-brand-100; }
+  .tile-icon { @apply text-4xl text-brand-500; }
+  .banner-dark { @apply relative isolate overflow-hidden rounded-3xl bg-ink-900 text-white; }
+  .check { @apply flex items-start gap-3; }
+  .sticker { @apply -rotate-6 rounded-lg bg-brand-500 px-5 py-2 font-display text-2xl leading-none font-black text-ink-900 uppercase shadow-xl md:text-3xl; }
+  .step  { @apply grid size-7 shrink-0 place-items-center rounded-full bg-brand-500 text-sm font-bold text-white; }
+
+  /* Tags (the text says the category — never colour alone) */
+  .tag-emergency { @apply inline-flex items-center rounded-full bg-danger px-3 py-1 text-xs font-bold uppercase tracking-wider text-white; }
+  .tag-listening { @apply inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink-900; }
+  .tag-official  { @apply inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink-900 ring-1 ring-brand-200; }
+  .tag-confirm   { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-600 ring-1 ring-brand-600; }
+
+  /* Placeholder text you still need to replace — easy to spot */
+  .todo { @apply rounded bg-brand-100 px-1 font-semibold text-brand-700; }
+}
